@@ -1,14 +1,22 @@
+@use '../../../styles/colors' as *;
+@use '../../../styles/mixins' as *;
+
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 80px;
   padding: 0 40px;
-  background-color: #ffffff;
+  background-color: $color-cream;
 
   a {
     display: flex;
     align-items: center;
+    transition: opacity 125ms ease-in-out;
+
+    @include hover {
+      opacity: 0.8;
+    }
   }
 
   img {
