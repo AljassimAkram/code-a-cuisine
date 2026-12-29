@@ -1,0 +1,30 @@
+@use '../../../styles/colors' as *;
+@use '../../../styles/mixins' as *;
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 40px;
+  background-color: $color-olive;
+  color: $color-cream;
+
+  img {
+    width: 180px;
+    height: auto;
+  }
+
+  a {
+    color: $color-cream;
+    text-decoration: none;
+    transition: opacity 125ms ease-in-out;
+
+    @include hover {
+      opacity: 0.8;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+}
