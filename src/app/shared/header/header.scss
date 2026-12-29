@@ -2,25 +2,30 @@
 @use '../../../styles/mixins' as *;
 
 header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  color: $color-cream;
+}
+
+.header-container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  max-width: 1440px;
   height: 80px;
+  margin: 0 auto;
   padding: 0 40px;
-  background-color: $color-cream;
+  box-sizing: border-box;
+}
 
-  a {
-    display: flex;
-    align-items: center;
-    transition: opacity 125ms ease-in-out;
+img {
+  width: 120px;
+  height: auto;
+  display: block;
 
-    @include hover {
-      opacity: 0.8;
-    }
-  }
-
-  img {
-    width: 180px;
-    height: auto;
+  @include hover {
+    opacity: 0.8;
   }
 }
