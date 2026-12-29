@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+@use './styles/colors' as *;
 @font-face {
   font-family: 'Mulish';
   src: url('/fonts/Mulish/Mulish-VariableFont_wght.ttf') format('truetype');
@@ -37,6 +37,8 @@ body {
   margin: 0;
   font-family: 'Quicksand', sans-serif;
   font-size: 16px;
+  background-color: $color-cream;
+  color: $color-olive;
 }
 
 h1,
