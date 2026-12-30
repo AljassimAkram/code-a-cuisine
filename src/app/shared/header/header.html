@@ -1,7 +1,12 @@
 <header>
   <div class="header-container">
-    <a href="/">
-      <img src="images/img/logo-light.png" alt="Code à Cuisine" />
+    <a routerLink="/">
+      <img
+        [src]="isHomePage()
+          ? 'images/img/logo-light.png'
+          : 'images/img/logo.png'"
+        alt="Code à Cuisine"
+      />
     </a>
   </div>
 </header>
