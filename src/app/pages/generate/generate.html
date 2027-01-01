@@ -183,6 +183,14 @@
       [title]="recipe.title"
       [cookingTime]="recipe.cookingTime"
       (back)="showResults()"
+      (regenerate)="showIngredients()"
     />
   }
+}
+
+@if (showError()) {
+  <app-error-popup
+    (close)="closeErrorPopup()"
+    (back)="backToIngredients()"
+  />
 }

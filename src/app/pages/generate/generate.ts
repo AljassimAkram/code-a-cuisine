@@ -7,10 +7,18 @@ import { Preferences } from './preferences/preferences';
 import { Loading } from './loading/loading';
 import { Results, RecipeResult } from './results/results';
 import { RecipeDetail } from './recipe-detail/recipe-detail';
+import { ErrorPopup } from './error-popup/error-popup';
 
 @Component({
   selector: 'app-generate',
-  imports: [FormsModule, Preferences, Loading, Results, RecipeDetail],
+  imports: [
+    FormsModule,
+    Preferences,
+    Loading,
+    Results,
+    RecipeDetail,
+    ErrorPopup
+  ],
   templateUrl: './generate.html',
   styleUrl: './generate.scss'
 })
@@ -22,6 +30,7 @@ export class Generate implements OnDestroy {
     'ingredients' | 'preferences' | 'loading' | 'results' | 'detail'
   >('ingredients');
 
+  showError = signal(false);
   ingredients = signal<Ingredient[]>([]);
   selectedRecipe = signal<RecipeResult | null>(null);
 
@@ -144,6 +153,7 @@ export class Generate implements OnDestroy {
    */
   showPreferences(): void {
     if (this.ingredients().length === 0) return;
+    this.showError.set(false);
     this.resetEditing();
     this.headerTheme.setDarkLogo();
     this.currentStep.set('preferences');
@@ -154,6 +164,8 @@ export class Generate implements OnDestroy {
    * Returns to the ingredient selection.
    */
   showIngredients(): void {
+    this.clearLoadingTimer();
+    this.showError.set(false);
     this.selectedRecipe.set(null);
     this.headerTheme.setDarkLogo();
     this.currentStep.set('ingredients');
@@ -164,20 +176,58 @@ export class Generate implements OnDestroy {
    * Opens the loading screen and simulates recipe generation.
    */
   showLoading(): void {
+    this.clearLoadingTimer();
+    this.showError.set(false);
     this.headerTheme.setLightLogo();
     this.currentStep.set('loading');
     window.scrollTo(0, 0);
 
     this.loadingTimer = setTimeout(() => {
       this.loadingTimer = null;
-      this.showResults();
+      this.checkGenerationResult();
     }, 3000);
+  }
+
+  /**
+   * Simulates the recipe generation response for testing.
+   */
+  checkGenerationResult(): void {
+    if (this.ingredients().length < 2) {
+      this.showErrorPopup();
+      return;
+    }
+
+    this.showResults();
+  }
+
+  /**
+   * Displays the error popup.
+   */
+  showErrorPopup(): void {
+    this.clearLoadingTimer();
+    this.showError.set(true);
+  }
+
+  /**
+   * Closes the error popup and returns to preferences.
+   */
+  closeErrorPopup(): void {
+    this.showError.set(false);
+    this.showPreferences();
+  }
+
+  /**
+   * Closes the error popup and returns to the ingredients.
+   */
+  backToIngredients(): void {
+    this.showIngredients();
   }
 
   /**
    * Displays the generated recipe results.
    */
   showResults(): void {
+    this.showError.set(false);
     this.selectedRecipe.set(null);
     this.headerTheme.setLightLogo();
     this.currentStep.set('results');
@@ -196,13 +246,20 @@ export class Generate implements OnDestroy {
   }
 
   /**
+   * Clears the active loading timer.
+   */
+  clearLoadingTimer(): void {
+    if (this.loadingTimer !== null) {
+      clearTimeout(this.loadingTimer);
+      this.loadingTimer = null;
+    }
+  }
+
+  /**
    * Clears the loading timer and resets the header theme.
    */
   ngOnDestroy(): void {
-    if (this.loadingTimer !== null) {
-      clearTimeout(this.loadingTimer);
-    }
-
+    this.clearLoadingTimer();
     this.headerTheme.setDarkLogo();
   }
 }

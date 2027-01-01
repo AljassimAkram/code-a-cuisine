@@ -1,0 +1,45 @@
+<div class="popup-overlay">
+
+  <section
+    class="error-popup"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="error-title"
+    aria-describedby="error-description"
+  >
+
+    <button
+      type="button"
+      class="close-button"
+      aria-label="Close popup"
+      (click)="closePopup()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+
+    <div class="popup-icon">
+      <img src="images/icons/chef_hat.svg" alt="" />
+    </div>
+
+    <h2 id="error-title">
+      Ups! Not quite enough...
+    </h2>
+
+    <p id="error-description">
+      You don't have enough ingredients for the selected
+      number of portions. Please add more ingredients
+      and try again.
+    </p>
+
+    <button
+      type="button"
+      class="back-button"
+      (click)="goBack()"
+    >
+      <img src="images/icons/arrow-left.svg" alt="" />
+      <span>Back to ingredients</span>
+    </button>
+
+  </section>
+
+</div>
