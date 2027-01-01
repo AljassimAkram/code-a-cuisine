@@ -1,16 +1,25 @@
 <section class="generate">
   <div class="generate__container">
+
     <div class="generate__heading">
       <h1>Generate recipe</h1>
-      <p>Got random stuff in your kitchen? Pop it in—we’ve got the perfect recipe waiting.</p>
+      <p>
+        Got random stuff in your kitchen? Pop it in—we’ve got the perfect recipe waiting.
+      </p>
     </div>
 
     <div class="generate__content">
+
       <div class="ingredient-card">
         <div class="ingredient-field">
           <label for="ingredient">Ingredient</label>
 
-          <input id="ingredient" type="text" [(ngModel)]="newName" autocomplete="off" />
+          <input
+            id="ingredient"
+            type="text"
+            [(ngModel)]="newName"
+            autocomplete="off"
+          />
 
           @if (getSuggestions().length > 0) {
             <div class="ingredient-suggestions">
@@ -33,7 +42,12 @@
           <label for="amount">Serving size</label>
 
           <div class="serving-controls">
-            <input id="amount" type="number" [(ngModel)]="newAmount" min="1" />
+            <input
+              id="amount"
+              type="number"
+              [(ngModel)]="newAmount"
+              min="1"
+            />
 
             <select [(ngModel)]="newUnit" aria-label="Serving unit">
               <option value="g">gram</option>
@@ -47,13 +61,10 @@
             <button
               type="button"
               class="add-button"
-              [attr.aria-label]="editingIndex === null ? 'Add ingredient' : 'Save ingredient'"
+              aria-label="Add ingredient"
               (click)="addIngredient()"
             >
-              <img
-                [src]="editingIndex === null ? 'images/icons/add_2.svg' : 'images/icons/check.svg'"
-                alt=""
-              />
+              <img src="images/icons/add_2.svg" alt="" />
             </button>
           </div>
         </div>
@@ -63,24 +74,65 @@
         <h2>List of your Ingredients</h2>
 
         @for (ingredient of ingredients(); track $index) {
-          <div class="ingredient-item">
-            <span class="ingredient-amount">
-              • {{ ingredient.amount }}{{ ingredient.unit === 'piece' ? '' : ingredient.unit }}
-            </span>
+          <div
+            class="ingredient-item"
+            [class.is-editing]="editingIndex === $index"
+          >
+
+            @if (editingIndex === $index) {
+              <div class="ingredient-edit-controls">
+                <span>•</span>
+
+                <input
+                  type="number"
+                  [(ngModel)]="editAmount"
+                  min="1"
+                  aria-label="Edit amount"
+                />
+
+                <select
+                  [(ngModel)]="editUnit"
+                  aria-label="Edit unit"
+                >
+                  <option value="piece">piece</option>
+                  <option value="ml">ml</option>
+                  <option value="g">gram</option>
+                  <option value="l">liter</option>
+                  <option value="tbsp">tbsp</option>
+                  <option value="tsp">tsp</option>
+                </select>
+              </div>
+            } @else {
+              <span class="ingredient-amount">
+                • {{ ingredient.amount }}{{ ingredient.unit === 'piece' ? '' : ingredient.unit }}
+              </span>
+            }
 
             <span class="ingredient-name">
               {{ ingredient.name }}
             </span>
 
             <div class="ingredient-actions">
-              <button
-                type="button"
-                class="edit-button"
-                aria-label="Edit ingredient"
-                (click)="editIngredient($index)"
-              >
-                <img src="images/icons/border_color.svg" alt="" />
-              </button>
+
+              @if (editingIndex === $index) {
+                <button
+                  type="button"
+                  class="save-button"
+                  aria-label="Save ingredient"
+                  (click)="saveIngredient($index)"
+                >
+                  <img src="images/icons/check.svg" alt="" />
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  class="edit-button"
+                  aria-label="Edit ingredient"
+                  (click)="editIngredient($index)"
+                >
+                  <img src="images/icons/border_color.svg" alt="" />
+                </button>
+              }
 
               <button
                 type="button"
@@ -90,15 +142,21 @@
               >
                 <img src="images/icons/delete.svg" alt="" />
               </button>
+
             </div>
           </div>
         }
       </div>
+
     </div>
+
     @if (ingredients().length > 0) {
       <div class="generate__actions">
-        <button type="button" class="next-button">Next step</button>
+        <button type="button" class="next-button">
+          Next step
+        </button>
       </div>
     }
+
   </div>
 </section>

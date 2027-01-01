@@ -35,7 +35,7 @@
 
 .generate__content {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: start;
   gap: 40px;
 }
@@ -86,6 +86,15 @@ select {
   box-sizing: border-box;
 }
 
+input[type='number'] {
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    appearance: none;
+  }
+}
+
 .ingredient-field input {
   width: 100%;
 }
@@ -98,12 +107,6 @@ select {
   input {
     width: 80px;
     text-align: center;
-    appearance: textfield;
-
-    &::-webkit-inner-spin-button,
-    &::-webkit-outer-spin-button {
-      appearance: none;
-    }
   }
 
   select {
@@ -112,17 +115,33 @@ select {
   }
 }
 
-.add-button {
-  background: none;
+// Ingredient suggestions
+
+.ingredient-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: -8px;
+}
+
+.suggestion-item {
+  width: 100%;
+  padding: 6px 24px;
   border: none;
+  border-radius: 8px;
+  background-color: transparent;
   color: $color-green-dark;
-  font-size: 40px;
+  font-family: inherit;
+  font-size: 20px;
+  text-align: left;
   cursor: pointer;
 
   @include hover {
-    color: $color-green-light;
+    background-color: $color-olive-light;
   }
 }
+
+// Ingredient list
 
 .ingredient-list {
   min-height: 260px;
@@ -131,17 +150,27 @@ select {
     font-family: 'Quicksand', sans-serif;
     font-size: 24px;
     font-weight: 500;
-    margin: 0 0 20px;
+    margin: 0 0 24px;
   }
 }
 
 .ingredient-item {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 8px 0;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 10px;
   font-size: 22px;
   font-weight: 500;
+  transition: background-color 125ms ease-in-out;
+
+  @include hover {
+    background-color: $color-cream;
+  }
+
+  &.is-editing {
+    background-color: transparent;
+  }
 }
 
 .ingredient-amount {
@@ -158,37 +187,106 @@ select {
 .ingredient-actions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
+  flex-shrink: 0;
 }
 
+// Inline editing
+
+.ingredient-edit-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  input {
+    width: 76px;
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  select {
+    width: 90px;
+    padding: 0 8px;
+    cursor: pointer;
+  }
+}
+
+// Icon buttons
+
+.add-button,
 .edit-button,
-.remove-button {
+.remove-button,
+.save-button {
   display: flex;
   align-items: center;
   justify-content: center;
   background: none;
   border: none;
-  padding: 0;
+  border-radius: 4px;
+  padding: 3px;
   cursor: pointer;
+  flex-shrink: 0;
 
   img {
+    display: block;
     width: 24px;
     height: 24px;
   }
 
   @include hover {
-    opacity: 0.6;
+    background-color: $color-olive-highlight;
+  }
+}
+
+.add-button {
+  img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.save-button {
+  @include hover {
+    background-color: $color-cream;
+  }
+}
+
+// Next step button
+
+.generate__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 64px;
+}
+
+.next-button {
+  background-color: $color-olive;
+  color: $color-cream;
+  border: none;
+  padding: 20px 32px;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 125ms ease-in-out;
+
+  @include hover {
+    background-color: $color-green-dark;
+  }
+}
+
+// Responsive design
+
+@media (max-width: 1200px) {
+  .generate__content {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 
 @media (max-width: 1024px) {
   .generate__container {
     padding: 140px 32px 64px;
-  }
-
-  .generate__content {
-    grid-template-columns: 1fr;
-    gap: 24px;
   }
 
   .generate__heading {
@@ -226,7 +324,7 @@ select {
 
   .ingredient-card,
   .ingredient-list {
-    padding: 24px;
+    padding: 20px;
   }
 
   label,
@@ -241,6 +339,11 @@ select {
   .ingredient-item {
     font-size: 16px;
     gap: 8px;
+    padding: 6px;
+  }
+
+  .ingredient-item.is-editing {
+    flex-wrap: wrap;
   }
 
   .ingredient-amount {
@@ -248,65 +351,30 @@ select {
   }
 
   .ingredient-actions {
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .ingredient-edit-controls {
+    input {
+      width: 60px;
+      font-size: 16px;
+    }
+
+    select {
+      width: 76px;
+      font-size: 16px;
+    }
   }
 
   .edit-button,
-  .remove-button {
+  .remove-button,
+  .save-button {
     img {
       width: 20px;
       height: 20px;
     }
   }
-}
 
-.ingredient-suggestions {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: -8px;
-}
-
-.suggestion-item {
-  width: 100%;
-  padding: 6px 24px;
-  border: none;
-  border-radius: 8px;
-  background-color: transparent;
-  color: $color-green-dark;
-  font-family: inherit;
-  font-size: 20px;
-  text-align: left;
-  cursor: pointer;
-
-  @include hover {
-    background-color: $color-olive-light;
-  }
-}
-
-.generate__actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 64px;
-}
-
-.next-button {
-  background-color: $color-olive;
-  color: $color-cream;
-  border: none;
-  padding: 20px 32px;
-  font-family: inherit;
-  font-size: 28px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 125ms ease-in-out;
-
-  @include hover {
-    background-color: $color-green-dark;
-  }
-}
-
-@media (max-width: 600px) {
   .generate__actions {
     margin-top: 32px;
   }

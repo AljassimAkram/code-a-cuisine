@@ -15,10 +15,13 @@ export class Generate {
   newName = '';
   newAmount: number | null = 100;
   newUnit: Ingredient['unit'] = 'g';
+
   editingIndex: number | null = null;
+  editAmount: number | null = null;
+  editUnit: Ingredient['unit'] = 'g';
 
   /**
-   * Adds or updates an ingredient.
+   * Adds a new ingredient to the list.
    */
   addIngredient(): void {
     if (!this.isValidIngredient()) return;
@@ -29,7 +32,7 @@ export class Generate {
       unit: this.newUnit
     };
 
-    this.saveIngredient(ingredient);
+    this.ingredients.update(list => [...list, ingredient]);
     this.resetForm();
   }
 
@@ -44,60 +47,70 @@ export class Generate {
   }
 
   /**
-   * Saves a new or existing ingredient.
-   * @param ingredient The ingredient to save.
-   */
-  saveIngredient(ingredient: Ingredient): void {
-    const index = this.editingIndex;
-
-    this.ingredients.update(list =>
-      index === null
-        ? [...list, ingredient]
-        : list.map((item, i) => i === index ? ingredient : item)
-    );
-  }
-
-  /**
-   * Loads an ingredient into the input fields.
-   * @param index The index of the ingredient to edit.
+   * Activates inline editing for an ingredient.
+   * @param index The ingredient index.
    */
   editIngredient(index: number): void {
     const ingredient = this.ingredients()[index];
     if (!ingredient) return;
 
-    this.newName = ingredient.name;
-    this.newAmount = ingredient.amount;
-    this.newUnit = ingredient.unit;
     this.editingIndex = index;
+    this.editAmount = ingredient.amount;
+    this.editUnit = ingredient.unit;
+  }
+
+  /**
+   * Saves the edited amount and unit.
+   * @param index The ingredient index.
+   */
+  saveIngredient(index: number): void {
+    if (this.editAmount === null || this.editAmount <= 0 ||
+        !this.editUnit || this.editingIndex !== index) return;
+
+    this.ingredients.update(list =>
+      list.map((item, i) => i === index
+        ? { ...item, amount: this.editAmount, unit: this.editUnit }
+        : item)
+    );
+
+    this.resetEditing();
   }
 
   /**
    * Removes an ingredient from the list.
-   * @param index The index of the ingredient to remove.
+   * @param index The ingredient index.
    */
   removeIngredient(index: number): void {
     this.ingredients.update(list =>
       list.filter((_, i) => i !== index)
     );
-    this.resetForm();
+
+    this.resetEditing();
   }
 
   /**
-   * Resets the ingredient input fields.
+   * Resets the new ingredient input fields.
    */
   resetForm(): void {
     this.newName = '';
     this.newAmount = 100;
     this.newUnit = 'g';
-    this.editingIndex = null;
   }
 
   /**
-   * Returns ingredient suggestions matching the current input.
+   * Resets the inline editing state.
+   */
+  resetEditing(): void {
+    this.editingIndex = null;
+    this.editAmount = null;
+    this.editUnit = 'g';
+  }
+
+  /**
+   * Returns matching ingredient suggestions.
    */
   getSuggestions(): string[] {
     const search = this.newName.trim().toLowerCase();
-
     if (!search) return [];
 
     return INGREDIENTS.filter(ingredient =>
@@ -106,7 +119,7 @@ export class Generate {
   }
 
   /**
-   * Selects an ingredient from the suggestion list.
+   * Selects an ingredient from the suggestions.
    * @param ingredient The selected ingredient name.
    */
   selectIngredient(ingredient: string): void {
