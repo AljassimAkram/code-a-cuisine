@@ -5,17 +5,21 @@ import { INGREDIENTS } from '../../shared/data/ingredients';
 import { HeaderTheme } from '../../shared/services/header-theme';
 import { Preferences } from './preferences/preferences';
 import { Loading } from './loading/loading';
+import { Results } from './results/results';
 
 @Component({
   selector: 'app-generate',
-  imports: [FormsModule, Preferences, Loading],
+  imports: [FormsModule, Preferences, Loading, Results],
   templateUrl: './generate.html',
   styleUrl: './generate.scss'
 })
 export class Generate implements OnDestroy {
   private headerTheme = inject(HeaderTheme);
+  private loadingTimer: ReturnType<typeof setTimeout> | null = null;
 
-  currentStep = signal<'ingredients' | 'preferences' | 'loading'>('ingredients');
+  currentStep = signal<
+    'ingredients' | 'preferences' | 'loading' | 'results'
+  >('ingredients');
 
   ingredients = signal<Ingredient[]>([]);
 
@@ -154,18 +158,36 @@ export class Generate implements OnDestroy {
   }
 
   /**
-   * Opens the recipe loading screen.
+   * Opens the loading screen and simulates recipe generation.
    */
   showLoading(): void {
     this.headerTheme.setLightLogo();
     this.currentStep.set('loading');
     window.scrollTo(0, 0);
+
+    this.loadingTimer = setTimeout(() => {
+      this.loadingTimer = null;
+      this.showResults();
+    }, 3000);
   }
 
   /**
-   * Resets the header theme when leaving the component.
+   * Displays the generated recipe results.
+   */
+  showResults(): void {
+    this.headerTheme.setLightLogo();
+    this.currentStep.set('results');
+    window.scrollTo(0, 0);
+  }
+
+  /**
+   * Clears the loading timer and resets the header theme.
    */
   ngOnDestroy(): void {
+    if (this.loadingTimer !== null) {
+      clearTimeout(this.loadingTimer);
+    }
+
     this.headerTheme.setDarkLogo();
   }
 }

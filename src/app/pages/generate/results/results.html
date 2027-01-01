@@ -1,0 +1,76 @@
+<section class="results">
+  <div class="results__container">
+
+    <div class="results__heading">
+
+      <div class="results__intro">
+        <h1>The recipe results</h1>
+
+        <p>
+          We took what you have and let our AI do the thinking.
+          Here are 3 tasty recipes you can make right now!
+        </p>
+
+        <div class="selected-preferences">
+          @for (preference of selectedPreferences(); track preference) {
+            <span class="preference-tag">
+              {{ preference }}
+            </span>
+          }
+        </div>
+      </div>
+
+      <div class="results__image">
+        <img
+          src="images/img/robo.png"
+          alt="A freshly prepared meal ready to be served"
+        />
+      </div>
+
+    </div>
+
+    <div class="recipe-list">
+
+      @for (recipe of recipes(); track recipe.id; let i = $index) {
+        <article class="recipe-card">
+
+          <div class="recipe-number">
+            <img src="images/icons/cloche.svg" alt="" />
+            <span>Recipe {{ i + 1 }}</span>
+          </div>
+
+          <h2>{{ recipe.title }}</h2>
+
+          <div class="recipe-time">
+            <img src="images/icons/schedule.svg" alt="" />
+            <span>Cooking time: {{ recipe.cookingTime }}min</span>
+          </div>
+
+          <div class="recipe-actions">
+            <button
+              type="button"
+              class="view-button"
+              (click)="viewRecipe(recipe)"
+            >
+              View
+            </button>
+          </div>
+
+        </article>
+      }
+
+    </div>
+
+    <div class="results__actions">
+      <button
+        type="button"
+        class="regenerate-button"
+        (click)="generateNewRecipes()"
+      >
+        <span>Generate new recipes</span>
+        <img src="images/icons/arrow-left.svg" alt="" />
+      </button>
+    </div>
+
+  </div>
+</section>

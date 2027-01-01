@@ -1,17 +1,26 @@
 @if (currentStep() === 'ingredients') {
   <section class="generate">
     <div class="generate__container">
+
       <div class="generate__heading">
         <h1>Generate recipe</h1>
-        <p>Got random stuff in your kitchen? Pop it in—we’ve got the perfect recipe waiting.</p>
+        <p>
+          Got random stuff in your kitchen? Pop it in—we’ve got the perfect recipe waiting.
+        </p>
       </div>
 
       <div class="generate__content">
+
         <div class="ingredient-card">
           <div class="ingredient-field">
             <label for="ingredient">Ingredient</label>
 
-            <input id="ingredient" type="text" [(ngModel)]="newName" autocomplete="off" />
+            <input
+              id="ingredient"
+              type="text"
+              [(ngModel)]="newName"
+              autocomplete="off"
+            />
 
             @if (getSuggestions().length > 0) {
               <div class="ingredient-suggestions">
@@ -34,7 +43,12 @@
             <label for="amount">Serving size</label>
 
             <div class="serving-controls">
-              <input id="amount" type="number" [(ngModel)]="newAmount" min="1" />
+              <input
+                id="amount"
+                type="number"
+                [(ngModel)]="newAmount"
+                min="1"
+              />
 
               <select [(ngModel)]="newUnit" aria-label="Serving unit">
                 <option value="g">gram</option>
@@ -61,14 +75,26 @@
           <h2>List of your Ingredients</h2>
 
           @for (ingredient of ingredients(); track $index) {
-            <div class="ingredient-item" [class.is-editing]="editingIndex === $index">
+            <div
+              class="ingredient-item"
+              [class.is-editing]="editingIndex === $index"
+            >
+
               @if (editingIndex === $index) {
                 <div class="ingredient-edit-controls">
                   <span>•</span>
 
-                  <input type="number" [(ngModel)]="editAmount" min="1" aria-label="Edit amount" />
+                  <input
+                    type="number"
+                    [(ngModel)]="editAmount"
+                    min="1"
+                    aria-label="Edit amount"
+                  />
 
-                  <select [(ngModel)]="editUnit" aria-label="Edit unit">
+                  <select
+                    [(ngModel)]="editUnit"
+                    aria-label="Edit unit"
+                  >
                     <option value="piece">piece</option>
                     <option value="ml">ml</option>
                     <option value="g">gram</option>
@@ -88,6 +114,7 @@
               </span>
 
               <div class="ingredient-actions">
+
                 @if (editingIndex === $index) {
                   <button
                     type="button"
@@ -116,21 +143,37 @@
                 >
                   <img src="images/icons/delete.svg" alt="" />
                 </button>
+
               </div>
             </div>
           }
         </div>
+
       </div>
 
       @if (ingredients().length > 0) {
         <div class="generate__actions">
-          <button type="button" class="next-button" (click)="showPreferences()">Next step</button>
+          <button
+            type="button"
+            class="next-button"
+            (click)="showPreferences()"
+          >
+            Next step
+          </button>
         </div>
       }
+
     </div>
   </section>
 } @else if (currentStep() === 'preferences') {
-  <app-preferences (back)="showIngredients()" (generateRecipe)="showLoading()" />
+  <app-preferences
+    (back)="showIngredients()"
+    (generateRecipe)="showLoading()"
+  />
 } @else if (currentStep() === 'loading') {
   <app-loading />
+} @else if (currentStep() === 'results') {
+  <app-results
+    (regenerate)="showIngredients()"
+  />
 }
