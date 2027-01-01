@@ -5,11 +5,12 @@ import { INGREDIENTS } from '../../shared/data/ingredients';
 import { HeaderTheme } from '../../shared/services/header-theme';
 import { Preferences } from './preferences/preferences';
 import { Loading } from './loading/loading';
-import { Results } from './results/results';
+import { Results, RecipeResult } from './results/results';
+import { RecipeDetail } from './recipe-detail/recipe-detail';
 
 @Component({
   selector: 'app-generate',
-  imports: [FormsModule, Preferences, Loading, Results],
+  imports: [FormsModule, Preferences, Loading, Results, RecipeDetail],
   templateUrl: './generate.html',
   styleUrl: './generate.scss'
 })
@@ -18,10 +19,11 @@ export class Generate implements OnDestroy {
   private loadingTimer: ReturnType<typeof setTimeout> | null = null;
 
   currentStep = signal<
-    'ingredients' | 'preferences' | 'loading' | 'results'
+    'ingredients' | 'preferences' | 'loading' | 'results' | 'detail'
   >('ingredients');
 
   ingredients = signal<Ingredient[]>([]);
+  selectedRecipe = signal<RecipeResult | null>(null);
 
   newName = '';
   newAmount: number | null = 100;
@@ -152,6 +154,7 @@ export class Generate implements OnDestroy {
    * Returns to the ingredient selection.
    */
   showIngredients(): void {
+    this.selectedRecipe.set(null);
     this.headerTheme.setDarkLogo();
     this.currentStep.set('ingredients');
     window.scrollTo(0, 0);
@@ -175,8 +178,20 @@ export class Generate implements OnDestroy {
    * Displays the generated recipe results.
    */
   showResults(): void {
+    this.selectedRecipe.set(null);
     this.headerTheme.setLightLogo();
     this.currentStep.set('results');
+    window.scrollTo(0, 0);
+  }
+
+  /**
+   * Opens the selected recipe detail page.
+   * @param recipe The selected recipe.
+   */
+  showRecipeDetail(recipe: RecipeResult): void {
+    this.selectedRecipe.set(recipe);
+    this.headerTheme.setDarkLogo();
+    this.currentStep.set('detail');
     window.scrollTo(0, 0);
   }
 

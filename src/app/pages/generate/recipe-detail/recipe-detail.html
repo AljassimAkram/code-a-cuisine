@@ -1,0 +1,96 @@
+<section class="recipe-detail">
+  <div class="recipe-detail__container">
+
+    <button
+      type="button"
+      class="back-button"
+      (click)="goBack()"
+    >
+      <img src="images/icons/arrow-left.svg" alt="" />
+      <span>Recipe results</span>
+    </button>
+
+    <div class="recipe-detail__heading">
+
+      <h1>{{ title() }}</h1>
+
+      <button
+        type="button"
+        class="favorite-button"
+        [attr.aria-pressed]="isFavorite()"
+        [attr.aria-label]="isFavorite() ? 'Remove from favorites' : 'Add to favorites'"
+        (click)="toggleFavorite()"
+      >
+        <img
+          [src]="isFavorite()
+            ? 'images/icons/heart_full.svg'
+            : 'images/icons/heart.svg'"
+          alt=""
+        />
+      </button>
+
+    </div>
+
+    <div class="recipe-detail__info">
+
+      <div class="info-item">
+        <img src="images/icons/schedule.svg" alt="" />
+        <span>{{ cookingTime() }} min</span>
+      </div>
+
+      <div class="info-item">
+        <img src="images/icons/fork_spoon.png" alt="" />
+        <span>{{ portions() }} portions</span>
+      </div>
+
+    </div>
+
+    <div class="recipe-detail__content">
+
+      <div class="ingredients-card">
+
+        <h2>Ingredients</h2>
+
+        <ul class="ingredients-list">
+          @for (ingredient of ingredients(); track $index) {
+            <li class="ingredient-row">
+
+              <span class="ingredient-amount">
+                {{ ingredient.amount }}
+                {{ ingredient.unit === 'piece' ? '' : ingredient.unit }}
+              </span>
+
+              <span class="ingredient-name">
+                {{ ingredient.name }}
+              </span>
+
+            </li>
+          }
+        </ul>
+
+      </div>
+
+      <div class="instructions-card">
+
+        <h2>Preparation</h2>
+
+        <div class="instructions-list">
+          @for (instruction of instructions(); track $index) {
+            <div class="instruction-step">
+
+              <span class="step-number">
+                {{ $index + 1 }}
+              </span>
+
+              <p>{{ instruction }}</p>
+
+            </div>
+          }
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

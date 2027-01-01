@@ -1,0 +1,316 @@
+@use '../../../../styles/colors' as *;
+@use '../../../../styles/mixins' as *;
+
+.recipe-detail {
+  min-height: 100dvh;
+  background-color: $color-cream;
+  color: $color-olive;
+}
+
+.recipe-detail__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 140px 40px 80px;
+  box-sizing: border-box;
+}
+
+// Back button
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 48px;
+  color: $color-olive;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+
+  @include hover {
+    opacity: 0.7;
+  }
+}
+
+// Recipe heading
+
+.recipe-detail__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+
+  h1 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+// Favorite button
+
+.favorite-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  img {
+    width: 40px;
+    height: 40px;
+    transition: transform 125ms ease-in-out;
+  }
+
+  @include hover {
+    img {
+      transform: scale(1.15);
+    }
+  }
+}
+
+// Recipe information
+
+.recipe-detail__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 500;
+
+  img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+}
+
+// Recipe content
+
+.recipe-detail__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 40px;
+}
+
+.ingredients-card,
+.instructions-card {
+  padding: 32px;
+  border-radius: 24px;
+  box-sizing: border-box;
+
+  h2 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0 0 32px;
+  }
+}
+
+// Ingredients
+
+.ingredients-card {
+  background-color: $color-olive-light;
+}
+
+.ingredients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ingredient-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid $color-olive-highlight;
+  font-size: 20px;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.ingredient-amount {
+  min-width: 80px;
+  font-weight: 600;
+}
+
+.ingredient-name {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+// Preparation
+
+.instructions-card {
+  background-color: $color-background-results;
+}
+
+.instructions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.instruction-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+
+  p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background-color: $color-olive;
+  color: $color-cream;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+// Responsive design
+
+@media (max-width: 1024px) {
+  .recipe-detail__container {
+    padding: 120px 32px 64px;
+  }
+
+  .recipe-detail__heading {
+    h1 {
+      font-size: 44px;
+    }
+  }
+
+  .recipe-detail__content {
+    gap: 24px;
+  }
+
+  .ingredients-card,
+  .instructions-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .recipe-detail__content {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-detail__heading {
+    h1 {
+      font-size: 36px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .recipe-detail__container {
+    padding: 110px 20px 40px;
+  }
+
+  .back-button {
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .recipe-detail__heading {
+    gap: 12px;
+
+    h1 {
+      font-size: 30px;
+    }
+  }
+
+  .favorite-button {
+    width: 40px;
+    height: 40px;
+
+    img {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .recipe-detail__info {
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .info-item {
+    font-size: 18px;
+  }
+
+  .ingredients-card,
+  .instructions-card {
+    padding: 20px;
+    border-radius: 20px;
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 24px;
+    }
+  }
+
+  .ingredient-row {
+    font-size: 16px;
+  }
+
+  .ingredient-amount {
+    min-width: 64px;
+  }
+
+  .instruction-step {
+    gap: 12px;
+
+    p {
+      font-size: 16px;
+    }
+  }
+
+  .step-number {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+}

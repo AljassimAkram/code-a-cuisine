@@ -175,5 +175,14 @@
 } @else if (currentStep() === 'results') {
   <app-results
     (regenerate)="showIngredients()"
+    (recipeSelected)="showRecipeDetail($event)"
   />
+} @else if (currentStep() === 'detail') {
+  @if (selectedRecipe(); as recipe) {
+    <app-recipe-detail
+      [title]="recipe.title"
+      [cookingTime]="recipe.cookingTime"
+      (back)="showResults()"
+    />
+  }
 }

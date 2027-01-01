@@ -1,6 +1,6 @@
 import { Component, signal, output } from '@angular/core';
 
-interface RecipeResult {
+export interface RecipeResult {
   id: number;
   title: string;
   cookingTime: number;
