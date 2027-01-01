@@ -1,7 +1,8 @@
-import { Component, inject } from '@angular/core';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { Router, RouterLink, NavigationEnd } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
+import { HeaderTheme } from '../services/header-theme';
 
 @Component({
   selector: 'app-header',
@@ -11,12 +12,19 @@ import { filter, map } from 'rxjs';
 })
 export class Header {
   private router = inject(Router);
+  private headerTheme = inject(HeaderTheme);
 
-  isHomePage = toSignal(
+  private currentUrl = toSignal(
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
-      map(event => event.urlAfterRedirects.split(/[?#]/)[0] === '/')
+      map(event => event.urlAfterRedirects)
     ),
-    { initialValue: this.router.url === '/' }
+    { initialValue: this.router.url }
+  );
+
+  isHomePage = computed(() => this.currentUrl() === '/');
+
+  isLightLogo = computed(() =>
+    this.isHomePage() || this.headerTheme.isLightLogo()
   );
 }

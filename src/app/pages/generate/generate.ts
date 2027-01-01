@@ -1,17 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Ingredient } from '../../shared/models/recipe.model';
 import { INGREDIENTS } from '../../shared/data/ingredients';
+import { HeaderTheme } from '../../shared/services/header-theme';
 import { Preferences } from './preferences/preferences';
+import { Loading } from './loading/loading';
 
 @Component({
   selector: 'app-generate',
-  imports: [FormsModule, Preferences],
+  imports: [FormsModule, Preferences, Loading],
   templateUrl: './generate.html',
   styleUrl: './generate.scss'
 })
-export class Generate {
-  currentStep = signal<'ingredients' | 'preferences'>('ingredients');
+export class Generate implements OnDestroy {
+  private headerTheme = inject(HeaderTheme);
+
+  currentStep = signal<'ingredients' | 'preferences' | 'loading'>('ingredients');
 
   ingredients = signal<Ingredient[]>([]);
 
@@ -135,6 +139,7 @@ export class Generate {
   showPreferences(): void {
     if (this.ingredients().length === 0) return;
     this.resetEditing();
+    this.headerTheme.setDarkLogo();
     this.currentStep.set('preferences');
     window.scrollTo(0, 0);
   }
@@ -143,7 +148,24 @@ export class Generate {
    * Returns to the ingredient selection.
    */
   showIngredients(): void {
+    this.headerTheme.setDarkLogo();
     this.currentStep.set('ingredients');
     window.scrollTo(0, 0);
+  }
+
+  /**
+   * Opens the recipe loading screen.
+   */
+  showLoading(): void {
+    this.headerTheme.setLightLogo();
+    this.currentStep.set('loading');
+    window.scrollTo(0, 0);
+  }
+
+  /**
+   * Resets the header theme when leaving the component.
+   */
+  ngOnDestroy(): void {
+    this.headerTheme.setDarkLogo();
   }
 }

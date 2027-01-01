@@ -2,9 +2,7 @@
   <div class="header-container">
     <a routerLink="/">
       <img
-        [src]="isHomePage()
-          ? 'images/img/logo-light.png'
-          : 'images/img/logo.png'"
+        [src]="isLightLogo() ? 'images/img/logo-light.png' : 'images/img/logo.png'"
         alt="Code à Cuisine"
       />
     </a>

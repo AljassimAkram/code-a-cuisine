@@ -129,6 +129,8 @@
       }
     </div>
   </section>
-} @else {
-  <app-preferences (back)="showIngredients()" />
+} @else if (currentStep() === 'preferences') {
+  <app-preferences (back)="showIngredients()" (generateRecipe)="showLoading()" />
+} @else if (currentStep() === 'loading') {
+  <app-loading />
 }
