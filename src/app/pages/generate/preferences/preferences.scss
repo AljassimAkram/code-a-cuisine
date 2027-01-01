@@ -1,0 +1,314 @@
+@use '../../../../styles/colors' as *;
+@use '../../../../styles/mixins' as *;
+
+.preferences {
+  min-height: 100dvh;
+  background-color: #ffffff;
+  color: $color-green-dark;
+}
+
+.preferences__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 120px 40px 80px;
+  box-sizing: border-box;
+}
+
+// Back button
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: $color-olive;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+
+  img {
+    width: 28px;
+    height: 28px;
+  }
+
+  @include hover {
+    opacity: 0.7;
+  }
+}
+
+// Main content
+
+.preferences__content {
+  max-width: 900px;
+  margin: 72px auto 0;
+
+  h1 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 64px;
+  }
+}
+
+// Portions and cooks
+
+.preferences__counters {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 0 32px;
+  margin-bottom: 40px;
+}
+
+.counter {
+  h2 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 24px;
+  }
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 500;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    img {
+      width: 26px;
+      height: 26px;
+    }
+
+    @include hover {
+      opacity: 0.6;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+  }
+}
+
+.counter-value {
+  min-width: 28px;
+  background-color: $color-olive-light;
+  text-align: center;
+}
+
+// Preferences card
+
+.preferences-card {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  background-color: $color-olive-light;
+  border-radius: 24px;
+  padding: 40px 32px;
+  box-sizing: border-box;
+}
+
+.preference-group {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin: 0;
+
+    img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+  }
+}
+
+.preference-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+// Preference buttons
+
+.option-button {
+  background-color: $color-cream;
+  color: $color-olive;
+  border: none;
+  border-radius: 24px;
+  padding: 4px 16px;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 125ms ease-in-out,
+              color 125ms ease-in-out;
+
+  @include hover {
+    background-color: $color-cream-hover;
+  }
+
+  &.selected {
+    background-color: $color-olive;
+    color: $color-cream;
+  }
+}
+
+// Cooking time
+
+.cooking-time-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cooking-duration {
+  font-size: 16px;
+  font-weight: 500;
+  color: $color-olive;
+}
+
+// Generate recipe button
+
+.preferences__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 64px;
+}
+
+.generate-button {
+  background-color: $color-olive;
+  color: $color-cream;
+  border: none;
+  padding: 20px 32px;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 125ms ease-in-out;
+
+  @include hover {
+    background-color: $color-green-dark;
+  }
+}
+
+// Responsive design
+
+@media (max-width: 1024px) {
+  .preferences__container {
+    padding: 120px 32px 64px;
+  }
+
+  .preferences__content {
+    margin-top: 48px;
+  }
+
+  .preferences__counters {
+    padding: 0 16px;
+  }
+
+  .preference-options {
+    gap: 16px;
+  }
+
+  .option-button {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .preferences__container {
+    padding: 100px 20px 40px;
+  }
+
+  .preferences__content {
+    margin-top: 40px;
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 40px;
+    }
+  }
+
+  .preferences__counters {
+    flex-direction: column;
+    gap: 24px;
+    padding: 0;
+    margin-bottom: 32px;
+  }
+
+  .counter {
+    h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+  }
+
+  .counter-controls {
+    font-size: 20px;
+  }
+
+  .preferences-card {
+    padding: 24px 20px;
+    gap: 32px;
+  }
+
+  .preference-group {
+    gap: 20px;
+
+    h2 {
+      font-size: 24px;
+
+      img {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  }
+
+  .preference-options {
+    gap: 12px;
+  }
+
+  .option-button {
+    font-size: 18px;
+    padding: 6px 12px;
+  }
+
+  .cooking-duration {
+    font-size: 13px;
+  }
+
+  .preferences__actions {
+    margin-top: 32px;
+  }
+
+  .generate-button {
+    font-size: 20px;
+    padding: 16px 24px;
+  }
+}

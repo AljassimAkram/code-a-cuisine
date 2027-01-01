@@ -2,14 +2,17 @@ import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Ingredient } from '../../shared/models/recipe.model';
 import { INGREDIENTS } from '../../shared/data/ingredients';
+import { Preferences } from './preferences/preferences';
 
 @Component({
   selector: 'app-generate',
-  imports: [FormsModule],
+  imports: [FormsModule, Preferences],
   templateUrl: './generate.html',
   styleUrl: './generate.scss'
 })
 export class Generate {
+  currentStep = signal<'ingredients' | 'preferences'>('ingredients');
+
   ingredients = signal<Ingredient[]>([]);
 
   newName = '';
@@ -124,5 +127,23 @@ export class Generate {
    */
   selectIngredient(ingredient: string): void {
     this.newName = ingredient;
+  }
+
+  /**
+   * Opens the preferences step.
+   */
+  showPreferences(): void {
+    if (this.ingredients().length === 0) return;
+    this.resetEditing();
+    this.currentStep.set('preferences');
+    window.scrollTo(0, 0);
+  }
+
+  /**
+   * Returns to the ingredient selection.
+   */
+  showIngredients(): void {
+    this.currentStep.set('ingredients');
+    window.scrollTo(0, 0);
   }
 }

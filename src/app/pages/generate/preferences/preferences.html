@@ -1,0 +1,154 @@
+<section class="preferences">
+  <div class="preferences__container">
+
+    <button
+      type="button"
+      class="back-button"
+      (click)="goBack()"
+    >
+      <img src="images/icons/arrow-left.svg" alt="" />
+      <span>Ingredients</span>
+    </button>
+
+    <div class="preferences__content">
+
+      <h1>Choose your preferences</h1>
+
+      <div class="preferences__counters">
+
+        <div class="counter">
+          <h2>How many portions you need?</h2>
+
+          <div class="counter-controls">
+            <button
+              type="button"
+              aria-label="Decrease portions"
+              [disabled]="portions() <= 1"
+              (click)="decreasePortions()"
+            >
+              <img src="images/icons/min_border.svg" alt="" />
+            </button>
+
+            <span class="counter-value">{{ portions() }}</span>
+            <span>{{ portions() === 1 ? 'Portion' : 'Portions' }}</span>
+
+            <button
+              type="button"
+              aria-label="Increase portions"
+              (click)="increasePortions()"
+            >
+              <img src="images/icons/plus_border.svg" alt="" />
+            </button>
+          </div>
+        </div>
+
+        <div class="counter">
+          <h2>How many are cooking?</h2>
+
+          <div class="counter-controls">
+            <button
+              type="button"
+              aria-label="Decrease cooks"
+              [disabled]="cooks() <= 1"
+              (click)="decreaseCooks()"
+            >
+              <img src="images/icons/min_border.svg" alt="" />
+            </button>
+
+            <span class="counter-value">{{ cooks() }}</span>
+            <span>{{ cooks() === 1 ? 'Person' : 'People' }}</span>
+
+            <button
+              type="button"
+              aria-label="Increase cooks"
+              (click)="increaseCooks()"
+            >
+              <img src="images/icons/plus_border.svg" alt="" />
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="preferences-card">
+
+        <div class="preference-group">
+          <h2>
+            <img src="images/icons/schedule.svg" alt="" />
+            Cooking time:
+          </h2>
+
+          <div class="preference-options">
+            @for (time of cookingTimes; track time.name) {
+              <div class="cooking-time-option">
+                <button
+                  type="button"
+                  class="option-button"
+                  [class.selected]="selectedCookingTime() === time.name"
+                  [attr.aria-pressed]="selectedCookingTime() === time.name"
+                  (click)="selectCookingTime(time.name)"
+                >
+                  {{ time.name }}
+                </button>
+
+                <span class="cooking-duration">
+                  {{ time.duration }}
+                </span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="preference-group">
+          <h2>
+            <img src="images/icons/public.png" alt="" />
+            Cuisine
+          </h2>
+
+          <div class="preference-options">
+            @for (cuisine of cuisines; track cuisine) {
+              <button
+                type="button"
+                class="option-button"
+                [class.selected]="selectedCuisine() === cuisine"
+                [attr.aria-pressed]="selectedCuisine() === cuisine"
+                (click)="selectCuisine(cuisine)"
+              >
+                {{ cuisine }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="preference-group">
+          <h2>
+            <img src="images/icons/fork_spoon.png" alt="" />
+            Diet preferences
+          </h2>
+
+          <div class="preference-options">
+            @for (diet of diets; track diet) {
+              <button
+                type="button"
+                class="option-button"
+                [class.selected]="selectedDiet() === diet"
+                [attr.aria-pressed]="selectedDiet() === diet"
+                (click)="selectDiet(diet)"
+              >
+                {{ diet }}
+              </button>
+            }
+          </div>
+        </div>
+
+      </div>
+
+      <div class="preferences__actions">
+        <button type="button" class="generate-button">
+          Generate a recipe
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
