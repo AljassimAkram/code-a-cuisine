@@ -1,0 +1,99 @@
+<section class="cookbook">
+  <div class="cookbook__container">
+
+    <button
+      type="button"
+      class="back-button"
+      (click)="goBack()"
+    >
+      <img src="images/icons/arrow-left.svg" alt="" />
+      <span>Back</span>
+    </button>
+
+    <div class="cookbook-header">
+
+      <div class="cookbook-header__intro">
+
+        <h1>Cookbook</h1>
+
+        <p>
+          From quick bites to gourmet delights,
+          explore them all in our ultimate
+          cookbook and get inspired for your
+          next culinary adventure.
+        </p>
+
+      </div>
+
+      <div class="popular-recipes">
+
+        <div class="popular-recipes__heading">
+          <h2>Most liked recipes</h2>
+          <img src="images/icons/heart.svg" alt="" />
+        </div>
+
+        <div class="popular-recipes__list">
+
+          @for (recipe of popularRecipes(); track recipe.id) {
+            <button type="button" class="popular-recipe-card">
+
+              <div class="popular-recipe-card__info">
+
+                <div class="cooking-time">
+                  <img src="images/icons/schedule.svg" alt="" />
+                  <span>
+                    Cooking time: {{ recipe.cookingTime }}min
+                  </span>
+                </div>
+
+                <div class="likes-tag">
+                  <img src="images/icons/heart.svg" alt="Likes" />
+                  <span>{{ recipe.likes }}</span>
+                </div>
+
+              </div>
+
+              <h3>{{ recipe.title }}</h3>
+
+            </button>
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="cuisine-grid">
+
+      @for (cuisine of cuisines(); track cuisine.id) {
+        <button type="button" class="cuisine-card">
+
+          <h2>
+            {{ cuisine.name }}
+            <span>{{ cuisine.emoji }}</span>
+          </h2>
+
+          <div class="cuisine-card__image">
+            <img
+              [src]="cuisine.image"
+              [alt]="cuisine.name"
+            />
+          </div>
+
+        </button>
+      }
+
+    </div>
+
+    <div class="cookbook__actions">
+
+      <a routerLink="/generate" class="regenerate-button">
+        <span>Generate new recipe</span>
+        <img src="images/icons/arrow-left.svg" alt="" />
+      </a>
+
+    </div>
+
+  </div>
+</section>
