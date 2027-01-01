@@ -7,88 +7,265 @@
       (click)="goBack()"
     >
       <img src="images/icons/arrow-left.svg" alt="" />
-      <span>Recipe results</span>
+      <span>
+        {{ source() === 'cookbook' ? 'Cookbook' : 'Recipe results' }}
+      </span>
     </button>
 
-    <div class="recipe-detail__heading">
+    <article class="recipe-card">
 
-      <h1>{{ title() }}</h1>
+      <div class="recipe-header">
 
-      <button
-        type="button"
-        class="favorite-button"
-        [attr.aria-pressed]="isFavorite()"
-        [attr.aria-label]="isFavorite() ? 'Remove from favorites' : 'Add to favorites'"
-        (click)="toggleFavorite()"
-      >
-        <img
-          [src]="isFavorite()
-            ? 'images/icons/heart_full.svg'
-            : 'images/icons/heart.svg'"
-          alt=""
-        />
-      </button>
+        <div class="recipe-header__main">
 
-    </div>
+          <div class="recipe-time">
+            <img src="images/icons/schedule.svg" alt="" />
+            <span>Cooking time: {{ cookingTime() }}min</span>
+          </div>
 
-    <div class="recipe-detail__info">
+          <h1>{{ title() }}</h1>
 
-      <div class="info-item">
-        <img src="images/icons/schedule.svg" alt="" />
-        <span>{{ cookingTime() }} min</span>
-      </div>
+          <div class="recipe-info">
+            <span>Cooking persons: {{ cooks() }}</span>
+            <span>Portions: {{ portions() }}</span>
 
-      <div class="info-item">
-        <img src="images/icons/fork_spoon.png" alt="" />
-        <span>{{ portions() }} portions</span>
-      </div>
+            <div class="chef-list">
+              @for (chef of chefs(); track chef) {
+                <span
+                  class="chef-badge"
+                  [class.chef-two]="chef === 2"
+                >
+                  <img
+                    [src]="chef === 2
+                      ? 'images/icons/cooking_spoon.svg'
+                      : 'images/icons/chef_hat.svg'"
+                    alt=""
+                  />
+                  Chef {{ chef }}
+                </span>
+              }
+            </div>
 
-    </div>
+          </div>
 
-    <div class="recipe-detail__content">
+        </div>
 
-      <div class="ingredients-card">
+        <div class="recipe-header__details">
 
-        <h2>Ingredients</h2>
+          <div class="preference-tags">
 
-        <ul class="ingredients-list">
-          @for (ingredient of ingredients(); track $index) {
-            <li class="ingredient-row">
-
-              <span class="ingredient-amount">
-                {{ ingredient.amount }}
-                {{ ingredient.unit === 'piece' ? '' : ingredient.unit }}
+            @for (preference of selectedPreferences(); track preference) {
+              <span class="preference-tag">
+                {{ preference }}
               </span>
+            }
 
-              <span class="ingredient-name">
-                {{ ingredient.name }}
-              </span>
+            <span class="likes-tag">
+              <img src="images/icons/heart.svg" alt="Likes" />
+              {{ likes() }}
+            </span>
 
-            </li>
-          }
-        </ul>
+          </div>
 
-      </div>
+          <div class="nutrition">
 
-      <div class="instructions-card">
+            <p>Nutritional information</p>
 
-        <h2>Preparation</h2>
+            <div class="nutrition-values">
 
-        <div class="instructions-list">
-          @for (instruction of instructions(); track $index) {
-            <div class="instruction-step">
+              <div class="nutrition-item">
+                <strong>Energy</strong>
+                <span>{{ nutrition().energy }} kcal</span>
+              </div>
 
-              <span class="step-number">
-                {{ $index + 1 }}
-              </span>
+              <div class="nutrition-item">
+                <strong>Protein</strong>
+                <span>{{ nutrition().protein }}g</span>
+              </div>
 
-              <p>{{ instruction }}</p>
+              <div class="nutrition-item">
+                <strong>Fat</strong>
+                <span>{{ nutrition().fat }}g</span>
+              </div>
+
+              <div class="nutrition-item">
+                <strong>Carbs</strong>
+                <span>{{ nutrition().carbs }}g</span>
+              </div>
 
             </div>
-          }
+
+          </div>
+
         </div>
 
       </div>
+
+      <section class="ingredients-section">
+
+        <div class="section-heading ingredients-heading">
+          <picture>
+            <source
+              media="(max-width: 600px)"
+              srcset="images/img/Property%201=Ingredients%20Mob..png"
+            />
+            <img src="images/img/ingredients-hero.png" alt="" />
+          </picture>
+
+          <h2>Ingredients</h2>
+        </div>
+
+        <div class="ingredients-grid">
+
+          <div class="ingredient-group">
+
+            <h3>Your ingredients</h3>
+
+            <ul class="ingredients-list">
+              @for (ingredient of ingredients(); track $index) {
+                <li class="ingredient-row">
+
+                  @if (ingredient.amount !== null) {
+                    <span class="ingredient-amount">
+                      {{ ingredient.amount }}
+                      {{ ingredient.unit === 'piece' ? '' : ingredient.unit }}
+                    </span>
+                  }
+
+                  <span class="ingredient-name">
+                    {{ ingredient.name }}
+                  </span>
+
+                </li>
+              }
+            </ul>
+
+          </div>
+
+          <div class="ingredient-group">
+
+            <h3>Extra ingredients</h3>
+
+            <ul class="ingredients-list">
+              @for (ingredient of extraIngredients(); track $index) {
+                <li class="ingredient-row">
+
+                  @if (ingredient.amount !== null) {
+                    <span class="ingredient-amount">
+                      {{ ingredient.amount }}
+                      {{ ingredient.unit === 'piece' ? '' : ingredient.unit }}
+                    </span>
+                  }
+
+                  <span class="ingredient-name">
+                    {{ ingredient.name }}
+                  </span>
+
+                </li>
+              }
+            </ul>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="directions-section">
+
+        <div class="section-heading directions-heading">
+          <picture>
+            <source
+              media="(max-width: 600px)"
+              srcset="images/img/Property%201=Directions%20Mob..png"
+            />
+            <img src="images/img/directions-hero.png" alt="" />
+          </picture>
+
+          <h2>Directions</h2>
+        </div>
+
+        <div class="directions-grid">
+
+          @for (step of directions(); track $index) {
+            <div class="direction-step">
+
+              <div class="direction-step__heading">
+
+                <h3>{{ $index + 1 }}. {{ step.title }}</h3>
+
+                <span
+                  class="chef-badge"
+                  [class.chef-two]="cooks() > 1 && step.chef === 2"
+                >
+                  <img
+                    [src]="cooks() > 1 && step.chef === 2
+                      ? 'images/icons/cooking_spoon.svg'
+                      : 'images/icons/chef_hat.svg'"
+                    alt=""
+                  />
+                  Chef {{ cooks() === 1 ? 1 : step.chef }}
+                </span>
+
+              </div>
+
+              <p>{{ step.description }}</p>
+
+            </div>
+          }
+
+        </div>
+
+      </section>
+
+      <div class="favorite-section">
+
+        <p>
+          <strong>Just finished this meal?</strong>
+          Give it a heart and save it to your cookbook.
+        </p>
+
+        <button
+          type="button"
+          class="favorite-button"
+          [attr.aria-pressed]="isFavorite()"
+          [attr.aria-label]="isFavorite()
+            ? 'Remove from favorites'
+            : 'Add to favorites'"
+          (click)="toggleFavorite()"
+        >
+          <img
+            [src]="isFavorite()
+              ? 'images/icons/heart_full.svg'
+              : 'images/icons/heart.svg'"
+            alt=""
+          />
+        </button>
+
+      </div>
+
+    </article>
+
+    <div class="cookbook-banner">
+
+      <p>Find inspiration for your next culinary adventure!</p>
+
+      <a routerLink="/cookbook" class="cookbook-button">
+        Cookbook
+      </a>
+
+    </div>
+
+    <div class="recipe-detail__actions">
+
+      <button
+        type="button"
+        class="regenerate-button"
+        (click)="generateNewRecipes()"
+      >
+        <span>Generate new recipes</span>
+        <img src="images/icons/arrow-left.svg" alt="" />
+      </button>
 
     </div>
 
